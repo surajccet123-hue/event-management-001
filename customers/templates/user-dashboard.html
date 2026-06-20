@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/user-dashboard.css' %}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="sidebar">
+
+        <h2>EventHub</h2>
+
+        <ul>
+            <li><a href="/user-dashboard/">🏠 Dashboard</a></li>
+            <li><a href="/logout/">🚪 Logout</a></li>
+        </ul>
+
+    </div>
+
+    <div class="content">
+
+        <div class="header">
+            <h1>Welcome {{ user_name }}</h1>
+            <p>Manage your events and bookings.</p>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Events</h3>
+                <p>View all available events.</p>
+                <a href="/events/" class="btn">Open</a>
+            </div>
+
+            <div class="card">
+                <h3>Book Event</h3>
+                <p>Reserve your seat instantly.</p>
+                <a href="/book-event/" class="btn">Book</a>
+            </div>
+
+            <div class="card">
+                <h3>My Bookings</h3>
+                <p>See all your booked events.</p>
+                <a href="/my-bookings/" class="btn">View</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,117 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Event</title>
+
+    <link rel="stylesheet" href="{% static 'css/create-event.css' %}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Create Event</h1>
+
+    <p>Fill in the details below to create a new event.</p>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label>Event Name</label>
+            <input
+                type="text"
+                name="event_name"
+                placeholder="Enter Event Name"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label>Event Date</label>
+            <input
+                type="date"
+                name="event_date"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label>Venue</label>
+            <input
+                type="text"
+                name="venue"
+                placeholder="Enter Venue"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label>Category</label>
+            <select name="category" required>
+                <option value="">Select Category</option>
+                <option value="Music">Music</option>
+                <option value="Technology">Technology</option>
+                <option value="Sports">Sports</option>
+                <option value="Education">Education</option>
+                <option value="Workshop">Workshop</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Maximum Participants</label>
+            <input
+                type="number"
+                name="seats"
+                placeholder="Enter Number of Seats"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label>Event Description</label>
+            <textarea
+                name="description"
+                rows="5"
+                placeholder="Enter Event Description"
+                required
+            ></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Organizer Name</label>
+            <input
+                type="text"
+                name="organizer"
+                placeholder="Enter Organizer Name"
+            >
+        </div>
+
+        <div class="form-group">
+            <label>Contact Number</label>
+            <input
+                type="tel"
+                name="contact"
+                placeholder="Enter Contact Number"
+            >
+        </div>
+
+        <button type="submit" class="btn">
+            Create Event
+        </button>
+
+    </form>
+
+    <div class="back">
+        <a href="/admin-dashboard/">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

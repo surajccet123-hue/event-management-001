@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete Booking</title>
+    <link rel="stylesheet" href="{% static 'css/delete-booking.css' %}">
+</head>
+<body>
+
+<div class="header">
+    <h1>Delete Booking</h1>
+    <p>Manage and cancel your event bookings</p>
+</div>
+
+<div class="container">
+
+    <table>
+
+        <tr>
+            <th>Event Name</th>
+            <th>Date</th>
+            <th>Venue</th>
+            <th>Tickets</th>
+            <th>Action</th>
+        </tr>
+
+        <tr>
+            <td>AIML</td>
+            <td>15 June 2026</td>
+            <td>Chennai</td>
+            <td>2</td>
+            <td>
+                <a href="#" class="delete-btn">
+                    Delete
+                </a>
+            </td>
+        </tr>
+
+        <tr>
+            <td>Tech Conference</td>
+            <td>20 June 2026</td>
+            <td>Bangalore</td>
+            <td>1</td>
+            <td>
+                <a href="#" class="delete-btn">
+                    Delete
+                </a>
+            </td>
+        </tr>
+
+    </table>
+
+    <div class="back">
+        <a href="/user-dashboard/">← Back to Dashboard</a>
+    </div>
+
+</div>
+
+</body>
+</html>

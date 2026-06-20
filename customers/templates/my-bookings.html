@@ -1,0 +1,129 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Bookings</title>
+    <link rel="stylesheet" href="{% static 'css/my-bookings.css' %}">
+</head>
+<body>
+
+<div class="header">
+    <h1>My Bookings</h1>
+    <p>View all your booked events</p>
+</div>
+
+<div class="container">
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Booking ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Event</th>
+                    <th>Seats Booked</th>
+                    <th>Notes</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for booking in bookings %}
+
+                <tr>
+
+                    <td>{{ forloop.counter }}</td> 
+
+                    <td>
+                        {{ booking.user_name }}
+                    </td>
+
+                    <td>
+                        {{ booking.email }}
+                    </td>
+
+                    <td>
+                        {{ booking.phone }}
+                    </td>
+
+                    <td>
+                        {{ booking.event.event_name }}
+                    </td>
+
+                    <td>
+                        {{ booking.seats }}
+                    </td>
+
+                    <td>
+                        {% if booking.notes %}
+                            {{ booking.notes }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+
+                    <td>
+
+                        <span class="status confirmed">
+                            Confirmed
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        <a
+                        href="{% url 'cancel_booking' booking.id %}"
+                        class="cancel-btn"
+                        onclick="return confirm('Are you sure you want to cancel this booking?');">
+
+                            Cancel Booking
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="9">
+
+                        No bookings found.
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="back">
+
+        <a href="/user-dashboard/">
+
+            ← Back to Dashboard
+
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

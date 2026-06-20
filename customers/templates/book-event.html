@@ -1,0 +1,184 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Event</title>
+    <link rel="stylesheet" href="{% static 'css/book-event.css' %}">
+</head>
+<body>
+
+<div class="booking-container">
+
+    <h1>Book Your Event</h1>
+
+    <p>Fill in the details below to reserve your seats.</p>
+
+    {% if error %}
+    <div class="error-box">
+        {{ error }}
+    </div>
+    {% endif %}
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label>Full Name</label>
+            <input
+                type="text"
+                name="user_name"
+                placeholder="Enter your name"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input
+                type="email"
+                name="email"
+                placeholder="Enter your email"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label>Phone Number</label>
+            <input
+                type="text"
+                name="phone"
+                placeholder="Enter your phone number"
+                required>
+        </div>
+
+        <div class="form-group">
+
+            <label>Select Event</label>
+
+            <select name="event" required>
+
+                {% for event in events %}
+
+                {% if event.available_seats > 0 %}
+
+                <option value="{{ event.id }}">
+                    {{ event.event_name }}
+                    -
+                    {{ event.available_seats }}
+                    Seats Available
+                </option>
+
+                {% endif %}
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Number of Seats</label>
+
+            <input
+                type="number"
+                name="seats"
+                min="1"
+                value="1"
+                required>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Additional Notes</label>
+
+            <textarea
+                name="notes"
+                rows="4"
+                placeholder="Enter any additional notes"></textarea>
+
+        </div>
+
+        <button type="submit" class="btn">
+
+            Confirm Booking
+
+        </button>
+
+    </form>
+
+    <br>
+
+    <h2>Available Events</h2>
+
+    {% for event in events %}
+
+    <div class="event-card">
+
+        <h3>{{ event.event_name }}</h3>
+
+        <p>
+            <strong>Date :</strong>
+            {{ event.event_date }}
+        </p>
+
+        <p>
+            <strong>Venue :</strong>
+            {{ event.venue }}
+        </p>
+
+        <p>
+            <strong>Total Seats :</strong>
+            {{ event.seats }}
+        </p>
+
+        <p>
+            <strong>Occupied Seats :</strong>
+            {{ event.occupied_seats }}
+        </p>
+
+        <p>
+            <strong>Available Seats :</strong>
+            {{ event.available_seats }}
+        </p>
+
+        {% if event.available_seats > 0 %}
+
+        <p style="color:green;">
+            Booking Available
+        </p>
+
+        {% else %}
+
+        <p style="color:red;">
+            Fully Booked
+        </p>
+
+        {% endif %}
+
+    </div>
+
+    <br>
+
+    {% empty %}
+
+    <p>
+        No events available.
+    </p>
+
+    {% endfor %}
+
+    <div class="back-link">
+
+        <a href="/user-dashboard/">
+
+            ← Back to Dashboard
+
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,117 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registered Users</title>
+    <link rel="stylesheet" href="{% static 'css/registered-details.css' %}">
+</head>
+<body>
+
+<div class="header">
+    <h1>Registered Users</h1>
+    <p>View all users registered for events</p>
+</div>
+
+<div class="container">
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Booking ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Event</th>
+                    <th>Seats Booked</th>
+                    <th>Notes</th>
+                    <th>Status</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for booking in bookings %}
+
+                <tr>
+
+                    <td>{{ forloop.counter }}</td>
+
+                    <td>
+                        {{ booking.user_name }}
+                    </td>
+
+                    <td>
+                        {{ booking.email }}
+                    </td>
+
+                    <td>
+                        {{ booking.phone }}
+                    </td>
+
+                    <td>
+                        {{ booking.event.event_name }}
+                    </td>
+
+                    <td>
+                        {{ booking.seats }}
+                    </td>
+
+                    <td>
+
+                        {% if booking.notes %}
+                            {{ booking.notes }}
+                        {% else %}
+                            -
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        <span class="status confirmed">
+                            Confirmed
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="8">
+
+                        No registrations available.
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="back">
+
+        <a href="/admin-dashboard/">
+
+            ← Back to Dashboard
+
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

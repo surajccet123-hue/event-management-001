@@ -1,0 +1,156 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    height: 100vh;
+    background: #f5f7fb;
+}
+
+.container {
+    display: flex;
+    height: 100vh;
+}
+
+
+/* Left Side */
+
+.left-panel {
+    width: 65%;
+    background: linear-gradient(135deg, #0047ff, #00bfff);
+    color: white;
+    padding: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.left-panel::before {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    top: -150px;
+    left: -150px;
+}
+
+.left-panel h1 {
+    font-size: 60px;
+    margin-bottom: 20px;
+    z-index: 1;
+}
+
+.left-panel p {
+    font-size: 18px;
+    margin-bottom: 40px;
+    z-index: 1;
+}
+
+.features {
+    list-style: none;
+    z-index: 1;
+}
+
+.features li {
+    margin: 18px 0;
+    font-size: 18px;
+}
+
+
+/* Right Side */
+
+.right-panel {
+    width: 35%;
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-box {
+    width: 80%;
+}
+
+.login-box h2 {
+    font-size: 35px;
+    margin-bottom: 10px;
+    color: #222;
+}
+
+.login-box p {
+    color: #777;
+    margin-bottom: 30px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #444;
+    font-weight: bold;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #0d6efd;
+}
+
+.btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    background: #0d6efd;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #0047ff;
+}
+
+.links {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.links a {
+    text-decoration: none;
+    color: #0d6efd;
+}
+
+.register-btn {
+    background: #00b894;
+}
+
+.register-btn:hover {
+    background: #009970;
+}
+
+.admin-btn {
+    background: #2f66ff;
+}
+
+.admin-btn:hover {
+    background: #1f4fd1;
+}

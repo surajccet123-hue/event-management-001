@@ -1,0 +1,104 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #eef2f7;
+    min-height: 100vh;
+}
+
+.header {
+    background: linear-gradient(135deg, #081c4b, #123a9c, #2f66ff);
+    color: white;
+    text-align: center;
+    padding: 40px;
+}
+
+.header h1 {
+    font-size: 60px;
+    margin-bottom: 10px;
+}
+
+.header p {
+    font-size: 22px;
+}
+
+.container {
+    width: 95%;
+    margin: auto;
+    padding: 40px 0;
+}
+
+.table-container {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: #2f66ff;
+    color: white;
+    padding: 20px;
+    font-size: 22px;
+    text-align: center;
+}
+
+td {
+    padding: 20px;
+    text-align: center;
+    font-size: 20px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+tr:hover {
+    background: #f8f9ff;
+}
+
+.status {
+    padding: 8px 18px;
+    border-radius: 20px;
+    color: white;
+    font-weight: bold;
+}
+
+.confirmed {
+    background: #22c55e;
+}
+
+.back {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.back a {
+    text-decoration: none;
+    color: #2f66ff;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.back a:hover {
+    color: #123a9c;
+}
+
+.cancel-btn {
+    background: #ef4444;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.cancel-btn:hover {
+    background: #dc2626;
+}

@@ -1,0 +1,122 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: #f4f7fc;
+}
+
+
+/* Header */
+
+.header {
+    background: linear-gradient(135deg, #0f172a, #2563eb);
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+.header h1 {
+    font-size: 40px;
+}
+
+.header p {
+    margin-top: 10px;
+    font-size: 18px;
+}
+
+
+/* Event Section */
+
+.events-container {
+    padding: 40px;
+}
+
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+
+/* Event Card */
+
+.event-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: 0.3s;
+}
+
+.event-card:hover {
+    transform: translateY(-10px);
+}
+
+.event-image {
+    width: 100%;
+    height: 200px;
+    background: #2563eb;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 60px;
+}
+
+.event-content {
+    padding: 20px;
+}
+
+.event-content h2 {
+    color: #2563eb;
+    margin-bottom: 10px;
+}
+
+.event-content p {
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.event-info {
+    margin: 15px 0;
+}
+
+.event-info span {
+    display: block;
+    margin-bottom: 8px;
+    color: #444;
+}
+
+.btn {
+    display: inline-block;
+    width: 100%;
+    text-align: center;
+    padding: 12px;
+    background: #2563eb;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #1d4ed8;
+}
+
+
+/* Back Button */
+
+.back {
+    text-align: center;
+    margin: 30px;
+}
+
+.back a {
+    text-decoration: none;
+    color: #2563eb;
+    font-weight: bold;
+}
